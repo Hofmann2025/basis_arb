@@ -1,0 +1,8 @@
+pandas>=2.0
+numpy>=1.24
+pyarrow>=14.0
+pyyaml>=6.0
+matplotlib>=3.8
+httpx>=0.25
+python-dateutil>=2.8
+python-dotenv>=1.0

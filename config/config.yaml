@@ -1,0 +1,52 @@
+# API
+polygon_api_key: "${POLYGON_API_KEY}"
+
+# 回测参数
+backtest:
+  start_date: "2021-01-04"
+  end_date: "2025-02-01"
+  initial_capital: 5000000
+  benchmark: "SPY"
+
+# 基差套利参数 (optimized via param sweep on real data)
+basis_arb:
+  lookback_window: 10
+  entry_threshold: 2.0
+  exit_threshold: 0.5
+  max_hold_days: 15
+  max_contracts: 10
+  days_before_expiry_close: 5
+  dividend_growth_rate: 0.03
+
+# 跨期套利参数 (Phase 2)
+calendar_spread:
+  lookback_window: 20
+  entry_threshold: 1.5
+  exit_threshold: 0.3
+  roll_window_days: 10
+  roll_window_entry_threshold: 1.0
+
+# 交易成本
+costs:
+  es_commission_per_contract: 2.50
+  es_spread_points: 0.25
+  es_point_value: 50
+  spy_spread_per_share: 0.01
+  spy_borrow_rate_annual: 0.003
+  margin_per_contract: 13000
+  spread_margin_per_pair: 2000
+
+# 风险管理
+risk:
+  max_portfolio_leverage: 3.0
+  max_single_trade_pct: 0.20
+  max_drawdown_halt: 0.08
+  vix_high_threshold: 30
+
+# 数据存储
+storage:
+  data_dir: "data/store"
+  futures_dir: "data/store/futures"
+  spy_dir: "data/store/spy"
+  sofr_dir: "data/store/sofr"
+  dividends_dir: "data/store/dividends"
